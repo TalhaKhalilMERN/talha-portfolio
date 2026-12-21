@@ -68,7 +68,7 @@ export const projectsData: Project[] = [
     domain: "POS & Retail",
     color: "#3B82F6",
     image: NextPOSImg,
-    showLiveLinks: false,
+    showLiveLinks: true,
     techStack: ["React", "Redux", "Firebase", "Stripe", "Node.js"],
     oneLiner:
       "Enterprise POS platform with AI insights, FBR tax compliance, and inventory management for Pakistani retail businesses.",
@@ -272,7 +272,7 @@ export const projectsData: Project[] = [
     domain: "Restaurant SaaS",
     color: "#F97316",
     image: NextEatsImg,
-    showLiveLinks: false,
+    showLiveLinks: true,
     techStack: ["React", "Firebase", "Stripe", "Algolia", "Node.js"],
     oneLiner:
       "Full-featured restaurant SaaS with real-time order tracking, QR dine-in ordering, and multi-role staff management.",
@@ -380,7 +380,7 @@ export const projectsData: Project[] = [
     domain: "Gov-Tech",
     color: "#8B5CF6",
     image: UKEtaImg,
-    showLiveLinks: false,
+    showLiveLinks: true,
     techStack: ["React", "TypeScript", "Firebase", "Tap Payments", "SendGrid"],
     oneLiner:
       "Scalable multi-country eVisa platform supporting secure traveler applications, OTP verification, document uploads, payment processing, and reusable country-specific workflows.",
@@ -606,7 +606,7 @@ export const projectsData: Project[] = [
     domain: "Enterprise SaaS",
     color: "#8B5CF6",
     image: ElevaiytImg,
-    showLiveLinks: false,
+    showLiveLinks: true,
     techStack: ["React", "TypeScript", "Redux Toolkit", "Recharts", "Firebase"],
     oneLiner:
       "Comprehensive ERM and GRC platform for managing organizational risks, compliance audits, assessments, and reporting — with advanced CRUD modules and a real-time notifications system.",
@@ -688,7 +688,7 @@ export const projectsData: Project[] = [
     domain: "Fintech",
     color: "#EF4444",
     image: FundingImg,
-    showLiveLinks: false,
+    showLiveLinks: true,
     techStack: ["React", "TypeScript", "Supabase", "Redux", "Stripe"],
     oneLiner:
       "Marketplace connecting businesses and investors with real-time chat, subscription tiers, and offer management workflows.",
@@ -792,7 +792,7 @@ export const projectsData: Project[] = [
     secondaryLabel: "Template",
     color: "#CA8A04",
     image: LevyGarageImg,
-    showLiveLinks: false,
+    showLiveLinks: true,
     techStack: ["React", "TypeScript", "Tailwind CSS", "Vite", "Firebase"],
     oneLiner:
       "Built and deployed a reusable SEO-optimized React template for local service businesses, replicated across 4-6 clients with location-specific content and automated image generation.",
@@ -876,7 +876,7 @@ export const projectsData: Project[] = [
     domain: "Gov-Tech",
     color: "#DC2626",
     image: ElawsImg,
-    showLiveLinks: false,
+    showLiveLinks: true,
     techStack: ["React", "TypeScript", "Tailwind CSS", "Zustand", "i18next"],
     oneLiner:
       "Pixel-perfect Swiss legislative platform with multi-language support, complex data tables, and a hierarchical law structure viewer.",
@@ -957,7 +957,7 @@ export const projectsData: Project[] = [
     secondaryLabel: "Contribution",
     color: "#16A34A",
     image: AmigoalImg,
-    showLiveLinks: false,
+    showLiveLinks: true,
     techStack: [
       "Next.js",
       "TypeScript",
