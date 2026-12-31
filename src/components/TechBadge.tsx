@@ -10,6 +10,10 @@ const techLogoMap: Record<string, string | null> = {
   "Next.js 14": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg",
   TypeScript: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg",
   JavaScript: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg",
+  HTML5: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg",
+  CSS3: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg",
+  Git: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg",
+  Figma: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg",
   "Node.js": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg",
   "Node.js 20": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg",
   Firebase: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg",
@@ -51,7 +55,9 @@ export default function TechBadge({ tech, variant = "light" }: TechBadgeProps) {
   if (tech.includes("Zustand")) {
     return (
       <span className={`${badgeClass} zustand-badge`}>
-        <span className="zustand-icon">Z</span>
+        <span className="zustand-icon" aria-hidden="true">
+          Z
+        </span>
         <span>{tech}</span>
       </span>
     );
@@ -60,7 +66,9 @@ export default function TechBadge({ tech, variant = "light" }: TechBadgeProps) {
   if (tech.includes("Tap Payments")) {
     return (
       <span className={badgeClass}>
-        <span style={{ fontSize: "14px" }}>💳</span>
+        <span style={{ fontSize: "14px" }} aria-hidden="true">
+          💳
+        </span>
         <span>{tech}</span>
       </span>
     );

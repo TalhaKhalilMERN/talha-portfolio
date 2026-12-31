@@ -45,7 +45,7 @@ export default function Hero() {
   return (
     <section id="hero" className="hero-modern">
       <div className="container d-flex flex-column align-items-center">
-        <div className="hero-avatar-wrapper" data-aos="scale-in">
+        <div className="hero-avatar-wrapper" data-aos="zoom-in">
           <Image
             src={MyProfile}
             alt="Talha Khalil"

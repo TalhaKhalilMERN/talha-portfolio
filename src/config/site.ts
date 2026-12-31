@@ -1,6 +1,8 @@
 const rawSiteUrl =
   process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/+$/, "") ||
-  "http://localhost:3000";
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL.trim().replace(/\/+$/, "")}`
+    : "http://localhost:3000");
 
 export const siteConfig = {
   url: rawSiteUrl,

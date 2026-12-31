@@ -69,7 +69,7 @@ export const projectsData: Project[] = [
     color: "#3B82F6",
     image: NextPOSImg,
     showLiveLinks: true,
-    techStack: ["React", "Redux", "Firebase", "Stripe", "Node.js"],
+    techStack: ["React", "Redux", "Firebase", "Stripe"],
     oneLiner:
       "Enterprise POS platform with AI insights, FBR tax compliance, and inventory management for Pakistani retail businesses.",
     liveLinks: [
@@ -156,7 +156,6 @@ export const projectsData: Project[] = [
       ],
     },
     scale: [
-      { label: "User Roles", value: "10+" },
       { label: "Receipt Templates", value: "5" },
       { label: "Permission Types", value: "15+" },
       { label: "Integrations", value: "Stripe, Firebase, OpenAI" },
@@ -273,7 +272,7 @@ export const projectsData: Project[] = [
     color: "#F97316",
     image: NextEatsImg,
     showLiveLinks: true,
-    techStack: ["React", "Firebase", "Stripe", "Algolia", "Node.js"],
+    techStack: ["React", "Firebase", "Stripe", "Algolia"],
     oneLiner:
       "Full-featured restaurant SaaS with real-time order tracking, QR dine-in ordering, and multi-role staff management.",
     liveLinks: [
@@ -368,7 +367,6 @@ export const projectsData: Project[] = [
     scale: [
       { label: "User Roles", value: "10+" },
       { label: "Order Types", value: "3" },
-      { label: "Search Indices", value: "8+" },
       { label: "Integrations", value: "Firebase, Stripe, PayPal, Algolia" },
     ],
   },
@@ -500,7 +498,7 @@ export const projectsData: Project[] = [
     color: "#10B981",
     image: NextSprintImg,
     showLiveLinks: true,
-    techStack: ["Next.js", "TypeScript", "Socket.IO", "Prisma", "Stripe"],
+    techStack: ["Next.js", "TypeScript", "Socket.IO", "Zustand", "Stripe"],
     oneLiner:
       "Full-stack Kanban board with live collaboration, drag-and-drop, AI assistant, and multi-organization workspace management.",
     overview:
@@ -643,12 +641,6 @@ export const projectsData: Project[] = [
         description:
           "Tab-based All/Read/Unread filtering, load-more pagination, mark-as-read (single & bulk), delete notifications, optimistic UI updates, and a custom useNotifications() hook.",
       },
-      {
-        icon: "bi-graph-up",
-        title: "Charts & Reporting",
-        description:
-          "Risk dashboards powered by Recharts, ApexCharts, and Nivo with compliance KPIs, risk heatmaps, and audit trail views.",
-      },
     ],
     contributions: [
       "Built 4 complete CRUD admin UI modules (Industries, Risk Categories, Member Roles, Document Categories) with paginated tables, debounced search, and Redux Toolkit state management.",
@@ -676,7 +668,6 @@ export const projectsData: Project[] = [
       ],
     },
     scale: [
-      { label: "Notification Actions", value: "8" },
       { label: "Integrations", value: "Redux, Axios, Recharts, Firebase" },
     ],
   },

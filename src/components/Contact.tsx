@@ -1,16 +1,21 @@
 "use client";
 
 import { useRef, useState } from "react";
-import emailjs from "emailjs-com";
+import emailjs from "@emailjs/browser";
 
 export default function Contact() {
   const form = useRef<HTMLFormElement | null>(null);
   const [isLoading, setIsLoading] = useState(false);
+  const [status, setStatus] = useState<{
+    type: "success" | "error";
+    message: string;
+  } | null>(null);
 
   const sendEmail = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!form.current) return;
     setIsLoading(true);
+    setStatus(null);
 
     const target = e.currentTarget;
 
@@ -23,11 +28,17 @@ export default function Contact() {
       )
       .then(
         () => {
-          alert("Message sent successfully!");
+          setStatus({
+            type: "success",
+            message: "Message sent successfully! I will get back to you soon.",
+          });
           target.reset();
         },
         () => {
-          alert("Failed to send the message, please try again.");
+          setStatus({
+            type: "error",
+            message: "Failed to send the message. Please try again.",
+          });
         }
       )
       .finally(() => {
@@ -69,7 +80,11 @@ export default function Contact() {
               </div>
               <div className="contact-info-details">
                 <h4>Call</h4>
-                <p>+92 303 5562974</p>
+                <p>
+                  <a href="tel:+923035562974" className="resume-contact-link">
+                    +92 303 5562974
+                  </a>
+                </p>
               </div>
             </div>
 
@@ -79,7 +94,14 @@ export default function Contact() {
               </div>
               <div className="contact-info-details">
                 <h4>Email</h4>
-                <p style={{ fontSize: "13px" }}>talhakhalil974@gmail.com</p>
+                <p style={{ fontSize: "13px" }}>
+                  <a
+                    href="mailto:talhakhalil974@gmail.com"
+                    className="resume-contact-link"
+                  >
+                    talhakhalil974@gmail.com
+                  </a>
+                </p>
               </div>
             </div>
           </div>
@@ -159,6 +181,33 @@ export default function Contact() {
                     )}
                   </button>
                 </div>
+
+                {status && (
+                  <div className="col-md-12 mt-3">
+                    <div
+                      role="status"
+                      aria-live="polite"
+                      style={{
+                        padding: "12px 16px",
+                        borderRadius: "10px",
+                        fontSize: "14px",
+                        textAlign: "center",
+                        border:
+                          status.type === "success"
+                            ? "1px solid rgba(16, 185, 129, 0.35)"
+                            : "1px solid rgba(239, 68, 68, 0.35)",
+                        background:
+                          status.type === "success"
+                            ? "rgba(16, 185, 129, 0.1)"
+                            : "rgba(239, 68, 68, 0.1)",
+                        color:
+                          status.type === "success" ? "#6ee7b7" : "#fca5a5",
+                      }}
+                    >
+                      {status.message}
+                    </div>
+                  </div>
+                )}
               </div>
             </form>
           </div>

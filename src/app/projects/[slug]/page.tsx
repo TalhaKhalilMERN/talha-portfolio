@@ -360,7 +360,7 @@ export default async function ProjectDetailPage({
                 </div>
 
                 <div className="project-detail-section">
-                  <h2 className="project-detail-title">Key Features</h2>
+                  <h2 className="project-detail-title">About the product</h2>
                   <div className="features-grid-modern">
                     {project.features.map((feature, idx) => (
                       <div key={idx} className="feature-card-modern">
