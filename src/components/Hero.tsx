@@ -65,7 +65,9 @@ export default function Hero() {
 
         <h1 className="hero-title" data-aos="fade-up" data-aos-delay="200">
           Hi, I am{" "}
-          <span style={{ color: "#fff", fontWeight: "800" }}>Talha Khalil</span>
+          <span style={{ color: "var(--accent)", fontWeight: "800" }}>
+            Talha Khalil
+          </span>
         </h1>
 
         <div className="hero-subtitle" data-aos="fade-up" data-aos-delay="300">

@@ -165,8 +165,7 @@ export default function ProjectsPage() {
                       <div
                         className="project-fallback-preview"
                         style={{
-                          background:
-                            "linear-gradient(135deg, #121214 0%, #1e1e24 100%)",
+                          background: "var(--bg-secondary)",
                         }}
                       >
                         <div
@@ -187,13 +186,7 @@ export default function ProjectsPage() {
                       </div>
                     )}
 
-                    <div
-                      className="project-domain-badge"
-                      style={{
-                        borderColor: `${project.color}40`,
-                        color: project.color,
-                      }}
-                    >
+                    <div className="project-domain-badge">
                       {project.secondaryLabel
                         ? `${project.domain} · ${project.secondaryLabel}`
                         : project.domain}

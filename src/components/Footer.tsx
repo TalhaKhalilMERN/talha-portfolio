@@ -55,7 +55,7 @@ export default function Footer() {
           style={{
             color: "var(--text-muted)",
             fontSize: "13px",
-            borderTop: "1px solid rgba(255, 255, 255, 0.05)",
+            borderTop: "1px solid var(--border-color)",
             paddingTop: "24px",
           }}
         >

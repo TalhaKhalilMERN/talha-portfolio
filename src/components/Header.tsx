@@ -4,27 +4,26 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 
-const dockItems = [
-  { id: "hero", label: "Home", icon: "bi-house-door" },
-  { id: "about", label: "About", icon: "bi-person" },
-  { id: "resume", label: "Resume", icon: "bi-briefcase" },
-  { id: "skills", label: "Skills", icon: "bi-sliders" },
-  { id: "portfolio", label: "Portfolio", icon: "bi-grid" },
-  { id: "services", label: "Services", icon: "bi-code-slash" },
-  { id: "contact", label: "Contact", icon: "bi-envelope" },
+const sectionLinks = [
+  { id: "about", label: "About" },
+  { id: "skills", label: "Skills" },
+  { id: "contact", label: "Contact" },
 ];
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState("hero");
+  const [activeSection, setActiveSection] = useState("");
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const pathname = usePathname();
   const router = useRouter();
+
+  const isProjectsRoute = pathname.startsWith("/projects");
 
   useEffect(() => {
     const handleScrollSpy = () => {
       if (pathname !== "/") return;
-      const sections = document.querySelectorAll("section");
-      let currentSection = activeSection;
+      const sections = document.querySelectorAll("section[id]");
+      let currentSection = "";
 
       sections.forEach((section) => {
         const rect = section.getBoundingClientRect();
@@ -33,20 +32,19 @@ export default function Header() {
         }
       });
 
-      if (currentSection !== activeSection) {
-        setActiveSection(currentSection);
-      }
+      setActiveSection(currentSection);
     };
 
+    handleScrollSpy();
     window.addEventListener("scroll", handleScrollSpy);
     return () => {
       window.removeEventListener("scroll", handleScrollSpy);
     };
-  }, [activeSection, pathname]);
+  }, [pathname]);
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
+      setScrolled(window.scrollY > 24);
     };
 
     window.addEventListener("scroll", handleScroll);
@@ -55,14 +53,32 @@ export default function Header() {
     };
   }, []);
 
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [mobileMenuOpen]);
+
   const handleScrollToSection = (
-    e: React.MouseEvent<HTMLElement>,
+    e: React.MouseEvent<HTMLAnchorElement>,
     sectionId: string
   ) => {
     e.preventDefault();
+    setMobileMenuOpen(false);
 
     if (pathname !== "/") {
-      router.push("/");
+      router.push(`/#${sectionId}`);
       setTimeout(() => {
         const section = document.getElementById(sectionId);
         if (section) {
@@ -84,53 +100,80 @@ export default function Header() {
   };
 
   return (
-    <>
-      <header className={`header-modern ${scrolled ? "header-scrolled" : ""}`}>
-        <div className="nav-container">
-          <Link href="/" className="logo-modern">
-            Talha Khalil
-          </Link>
+    <header className={`header-modern ${scrolled ? "header-scrolled" : ""}`}>
+      <div className="nav-container">
+        <Link href="/" className="logo-modern">
+          Talha Khalil
+        </Link>
 
-          <div className="status-badge">
-            <span className="dot" aria-hidden="true"></span>
-            <span>Rawalpindi, Pakistan</span>
-          </div>
-        </div>
-      </header>
+        <nav className="nav-right-group" aria-label="Primary navigation">
+          <ul
+            id="primary-nav"
+            className={`nav-menu-modern ${mobileMenuOpen ? "active" : ""}`}
+          >
+            <li>
+              <Link
+                href="/projects"
+                className={`nav-link-modern ${isProjectsRoute ? "active" : ""}`}
+                aria-current={isProjectsRoute ? "page" : undefined}
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                Work
+              </Link>
+            </li>
+            {sectionLinks.map((item) => {
+              const isActive = pathname === "/" && activeSection === item.id;
+              return (
+                <li key={item.id}>
+                  <a
+                    href={`/#${item.id}`}
+                    className={`nav-link-modern ${isActive ? "active" : ""}`}
+                    aria-current={isActive ? "true" : undefined}
+                    onClick={(e) => handleScrollToSection(e, item.id)}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              );
+            })}
+            <li className="mobile-nav-cv-item">
+              <a
+                href="/Resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-nav-cv"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                Download CV{" "}
+                <i className="bi bi-download" aria-hidden="true"></i>
+              </a>
+            </li>
+          </ul>
 
-      <nav className="bottom-dock" aria-label="Section navigation">
-        <button
-          type="button"
-          className="dock-logo-container"
-          onClick={(e) => handleScrollToSection(e, "hero")}
-          title="Scroll to Top"
-          aria-label="Scroll to Top"
-          style={{ border: "none" }}
-        >
-          TK
-        </button>
+          <a
+            href="/Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-nav-cv btn-nav-cv-desktop"
+          >
+            Download CV <i className="bi bi-download" aria-hidden="true"></i>
+          </a>
 
-        <div className="dock-divider" aria-hidden="true"></div>
-
-        {dockItems.map((item) => (
-          <div key={item.id} className="dock-item-wrapper">
-            <button
-              type="button"
-              className={`dock-btn ${
-                activeSection === item.id && pathname === "/" ? "active" : ""
-              }`}
-              onClick={(e) => handleScrollToSection(e, item.id)}
-              aria-label={item.label}
-              aria-current={
-                activeSection === item.id && pathname === "/" ? "true" : undefined
-              }
-            >
-              <i className={`bi ${item.icon}`} aria-hidden="true"></i>
-            </button>
-            <span className="dock-tooltip">{item.label}</span>
-          </div>
-        ))}
-      </nav>
-    </>
+          <button
+            type="button"
+            className="mobile-nav-toggle-modern"
+            aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="primary-nav"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+          >
+            <i
+              className={`bi ${mobileMenuOpen ? "bi-x" : "bi-list"}`}
+              aria-hidden="true"
+            ></i>
+          </button>
+        </nav>
+      </div>
+    </header>
   );
 }

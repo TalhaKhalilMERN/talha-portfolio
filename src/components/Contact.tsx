@@ -201,7 +201,7 @@ export default function Contact() {
                             ? "rgba(16, 185, 129, 0.1)"
                             : "rgba(239, 68, 68, 0.1)",
                         color:
-                          status.type === "success" ? "#6ee7b7" : "#fca5a5",
+                          status.type === "success" ? "#065F46" : "#991B1B",
                       }}
                     >
                       {status.message}

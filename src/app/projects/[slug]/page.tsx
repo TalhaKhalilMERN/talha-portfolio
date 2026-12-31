@@ -93,7 +93,8 @@ export default async function ProjectDetailPage({
       <section
         className="project-detail-hero"
         style={{
-          background: `linear-gradient(180deg, ${project.color}10 0%, var(--bg-primary) 100%)`,
+          background:
+            "linear-gradient(180deg, rgba(37, 99, 235, 0.05) 0%, var(--bg-primary) 100%)",
         }}
       >
         <div className="container" data-aos="fade-up">
@@ -111,9 +112,9 @@ export default async function ProjectDetailPage({
               <span
                 className="tech-badge"
                 style={{
-                  borderColor: `${project.color}30`,
-                  background: `${project.color}15`,
-                  color: "#ffffff",
+                  borderColor: "var(--accent-border)",
+                  background: "var(--accent-soft)",
+                  color: "var(--accent)",
                 }}
               >
                 {project.domain}
@@ -122,8 +123,8 @@ export default async function ProjectDetailPage({
                 <span
                   className="tech-badge"
                   style={{
-                    borderColor: "rgba(255, 255, 255, 0.18)",
-                    background: "rgba(255, 255, 255, 0.06)",
+                    borderColor: "var(--border-color)",
+                    background: "var(--bg-surface)",
                     color: "var(--text-primary)",
                   }}
                 >
@@ -319,8 +320,7 @@ export default async function ProjectDetailPage({
                             className="d-flex justify-content-between align-items-center"
                             style={{
                               fontSize: "14px",
-                              borderBottom:
-                                "1px solid rgba(255,255,255,0.05)",
+                              borderBottom: "1px solid var(--border-color)",
                               paddingBottom: "10px",
                             }}
                           >
@@ -429,8 +429,7 @@ export default async function ProjectDetailPage({
                             className="d-flex justify-content-between align-items-center"
                             style={{
                               fontSize: "14px",
-                              borderBottom:
-                                "1px solid rgba(255,255,255,0.05)",
+                              borderBottom: "1px solid var(--border-color)",
                               paddingBottom: "10px",
                             }}
                           >
